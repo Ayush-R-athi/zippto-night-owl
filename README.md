@@ -1,5 +1,9 @@
 # Zippto Night Owl
 
+[Open the live dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) | [GitHub repository](https://github.com/Ayush-R-athi/zippto-night-owl)
+
+No sign-in is required. Explore city and hourly results, compare free delivery with control, or open **Twelve KPI answers** for definitions and the cleaning method.
+
 **Should Zippto expand late-night delivery?** Optimize existing stores first. Positive variable contribution failed to cover nightly store costs. The [analysis report](docs/PUBLIC_ANALYSIS_REPORT.md) answers all twelve questions. The [CFO memo](docs/CFO_DECISION_MEMO.md) sets out the decision and proposed trials.
 
 ## Scope and method
@@ -27,11 +31,11 @@ python -m venv .venv
 These instructions were verified on Windows. Linux and macOS compatibility remains unverified. Open the local URL printed by Streamlit. Stop with Ctrl+C.
 
 - `app.py` uses Streamlit, pandas and Altair to display the decision, city and hourly comparisons, experiment and KPI answers. Select a measure to change the chart.
-- `docs/` contains the report, decision memo, [AI disclosure](docs/AI_USAGE.md), [deployment assessment](docs/DEPLOYMENT_READINESS.md), [privacy and data availability](docs/PUBLICATION_PRIVACY_AUDIT.md) and [release checklist](docs/GITHUB_RELEASE_CHECKLIST.md).
+- `docs/` contains the report, decision memo, [AI disclosure](docs/AI_USAGE.md), [pre-launch deployment assessment](docs/DEPLOYMENT_READINESS.md), [privacy and data availability](docs/PUBLICATION_PRIVACY_AUDIT.md) and [pre-launch release checklist](docs/GITHUB_RELEASE_CHECKLIST.md).
 - `requirements.txt` pins direct dependencies. `.streamlit/config.toml` sets presentation and server options. `tests/` checks the snapshot and navigation.
 
 ## Privacy and reproducibility
 
-The original customer-level dataset is excluded for privacy. The local app reads only the bundled report and charts its rounded aggregate tables. The export cannot reproduce the full cleaning pipeline, rerun private SQL, change the date range or repeat assignment-level analysis and statistical inference. Refund liability, demand displacement and spare capacity remain uncertain. Static break-even volumes assume unchanged mix and costs.
+The original customer-level dataset is excluded for privacy. The hosted and local apps read only the bundled report and chart its rounded aggregate tables. The export cannot reproduce the full cleaning pipeline, rerun private SQL, change the date range or repeat assignment-level analysis and statistical inference. Refund liability, demand displacement and spare capacity remain uncertain. Static break-even volumes assume unchanged mix and costs.
 
 Codex assisted with implementation, verification and writing. Approval of the analysis does not authorize distribution.
