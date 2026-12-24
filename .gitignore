@@ -15,3 +15,13 @@
 !/docs/GITHUB_RELEASE_CHECKLIST.md
 !/docs/PUBLIC_ANALYSIS_REPORT.md
 !/docs/PUBLICATION_PRIVACY_AUDIT.md
+!/analysis/
+!/analysis/answers.sql
+!/analysis/clean.sql
+!/analysis/hours.sql
+!/analysis/reproduce.py
+!/analysis/operations.csv
+!/analysis/arms.csv
+!/docs/COMPETITION_REQUIREMENT_MATRIX.md
+!/docs/NIGHT_OWL_REPORT.pdf
+!/tests/test_explore.py
