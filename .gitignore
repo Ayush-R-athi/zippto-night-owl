@@ -1,0 +1,17 @@
+# Deny new files until reviewed against the release checklist.
+*
+!/.gitignore
+!/.streamlit/
+!/.streamlit/config.toml
+!/README.md
+!/requirements.txt
+!/app.py
+!/tests/
+!/tests/test_public.py
+!/docs/
+!/docs/AI_USAGE.md
+!/docs/CFO_DECISION_MEMO.md
+!/docs/DEPLOYMENT_READINESS.md
+!/docs/GITHUB_RELEASE_CHECKLIST.md
+!/docs/PUBLIC_ANALYSIS_REPORT.md
+!/docs/PUBLICATION_PRIVACY_AUDIT.md
