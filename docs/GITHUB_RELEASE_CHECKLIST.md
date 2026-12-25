@@ -1,35 +1,24 @@
-# Release checklist
+# Public release checklist
 
-**Never push the original private Git repository or make it public.** Any public repository must be created outside the private working tree, contain only the approved standalone export and inherit no private Git history.
+## Repository and evidence
 
-## Candidate files
+- [x] Created an independent repository with its own initial commit and no inherited private history.
+- [x] Committed and pushed the reviewed public files to [GitHub](https://github.com/Ayush-R-athi/zippto-night-owl) on `main`.
+- [x] Published the [seven-page report](NIGHT_OWL_REPORT.pdf) with the [CFO memo](CFO_DECISION_MEMO.md) on page one.
+- [x] Published [Q01–Q12](../analysis/answers.sql) and an [external-input runner](../analysis/reproduce.py).
+- [x] Checked the public inventory and history for private files, credentials, local paths and row-level data. Only aggregate results accompany the code. See [privacy review](PUBLICATION_PRIVACY_AUDIT.md).
+- [x] Checked the [AI disclosure](AI_USAGE.md) and [competition matrix](COMPETITION_REQUIREMENT_MATRIX.md).
 
-- `.gitignore`, `.streamlit/config.toml`, `requirements.txt`, `app.py`, `tests/test_public.py`
-- [README](../README.md)
-- [Analysis report and dashboard input](PUBLIC_ANALYSIS_REPORT.md)
-- [Approved CFO decision memo](CFO_DECISION_MEMO.md)
-- [AI assistance](AI_USAGE.md)
-- [Dashboard readiness](DEPLOYMENT_READINESS.md)
-- [Privacy and data availability](PUBLICATION_PRIVACY_AUDIT.md)
-- [This checklist](GITHUB_RELEASE_CHECKLIST.md)
+## Hosting and verification
 
-## Completed locally
+- [x] Deployed the [dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) on Streamlit Community Cloud.
+- [x] Verified anonymous access, live filters and both expense allocations. See [deployment evidence](DEPLOYMENT_READINESS.md).
+- [x] Ran the five public tests and checked the pinned dashboard installation for dependency conflicts.
+- [x] Verified the public report download against the repository copy.
 
-- [x] Checked the export inventory, relative links and aggregate data scope.
-- [x] Installed dependencies in a fresh Windows environment and passed `pip check`.
-- [x] Compiled Python, passed all three public tests and verified local startup and HTTP responses.
-- [x] Tested the isolated dashboard and compared chart values with the report.
+## Separate reviews
 
-## Pending before publication
+- [ ] Confirm any additional licensing, redistribution or branding permissions needed for reuse. This checklist grants no license.
+- [ ] Complete a documented dependency vulnerability review. The installation check only verifies dependency compatibility.
 
-- [ ] Confirm distribution rights, branding permission and license terms.
-- [ ] Complete the final privacy and disclosure review of the exact candidate.
-- [ ] Review third-party dependencies for security vulnerabilities.
-- [ ] Review the rendered documents and dashboard and obtain final human approval.
-- [ ] Obtain explicit authorization for repository creation. Confirm the destination and access settings, create an independent repository outside the private working tree and verify its contents and history.
-- [ ] Obtain explicit publication authorization before uploading files or changing visibility.
-
-## Pending before hosting
-
-- [ ] Complete the outstanding checks in the [deployment assessment](DEPLOYMENT_READINESS.md).
-- [ ] Obtain separate hosting and deployment authorization.
+Keep future releases separate from private Git history. Review any change in data scope before publication.
