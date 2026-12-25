@@ -25,3 +25,16 @@
 !/docs/COMPETITION_REQUIREMENT_MATRIX.md
 !/docs/NIGHT_OWL_REPORT.pdf
 !/tests/test_explore.py
+!/ask_data.py
+!/bonus_views.py
+!/tests/test_ask_data.py
+!/analysis/bonus_daytime_cohort.py
+!/analysis/bonus_daytime_cohort.csv
+!/analysis/bonus_night_forecast.py
+!/analysis/bonus_night_forecast.csv
+!/analysis/validate_bonus.py
+!/docs/BONUS_DATA_READINESS.md
+!/docs/BONUS_DAYTIME_COHORT.md
+!/docs/BONUS_FOUR_WEEK_FORECAST.md
+!/docs/BONUS_ASK_THE_DATA.md
+!/docs/BONUS_ANALYSIS_REPORT.md

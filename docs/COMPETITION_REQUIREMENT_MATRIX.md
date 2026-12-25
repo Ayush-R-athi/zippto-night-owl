@@ -11,8 +11,10 @@ Scope covers the supplied India AI Open Round 2 analyst requirements and the twe
 | M5 · Filter and drill down safely | PARTIAL | PASS | [Dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) and [filter tests](../tests/test_explore.py). | Previously only measure selection. Explore filters city, hour and week and groups by any of them. Free delivery isolates group selection to retain assigned denominators. |
 | M6 · One-page CFO decision with evidence and risks | PASS | PASS | [Memo](CFO_DECISION_MEMO.md) and page 1 cover store losses, late utilization, waiver economics and pilot criteria. | Preserved approved content and verified single-page layout. |
 | M7 · Disclose AI assistance, an error and human checks | PASS | PASS | [AI usage](AI_USAGE.md) and page 2 identify the whitespace error, reconstruction and owner approvals. | Preserved the distinction between automated checks and human review. |
-| Bonus · Day ordering by night users | MISSING | MISSING | Q8 measures night repeat only. | Define a night-buyer cohort and compare its daytime activity before and after launch with an appropriate comparator. |
-| Bonus · Four-week night forecast | MISSING | MISSING | Break-even volume is a static scenario. | Backtest a demand model against a baseline and report four future weeks with uncertainty. |
-| Bonus · Ask-the-data chat | MISSING | MISSING | The dashboard has fixed controls only. | Build and test grounded aggregate queries with source references and refusal of unsupported requests. |
+| Bonus · Day ordering by night users | MISSING | PASS | [Cohorts](BONUS_DAYTIME_COHORT.md) and Bonus Insights | Compared launch buyers including zero daytime orders with customer bootstrap and tenure checks. |
+| Bonus · Four-week night forecast | MISSING | PASS | [Forecast](BONUS_FOUR_WEEK_FORECAST.md) and Night forecast | Compared three methods at rolling origins and reported four city series and network ranges. |
+| Bonus · Ask-the-data chat | MISSING | PASS | [Question guide](BONUS_ASK_THE_DATA.md) and [tests](../tests/test_ask_data.py) | Added aggregate-only answers with source labels and refusals. |
 
 The public app exposes [128 operating summaries](../analysis/operations.csv) and [16 group summaries](../analysis/arms.csv). The smallest operating cell covers 54 deliveries. Group rows use the entire arm each week. Operating filters cannot change experiment membership. Reproduction requires the official download. No row-level dataset is included.
+
+The [bonus report](BONUS_ANALYSIS_REPORT.md) covers the additional 12 cohort and 60 forecast rows.

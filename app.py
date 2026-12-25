@@ -100,13 +100,17 @@ def main():
     doc = sections()
     st.title("Zippto · Night Owl")
     st.caption("28 September–22 November 2026 · IST · INR · Aggregate snapshot")
-    view = st.radio("Analysis", ["Overview", "Explore", "Cities", "Hours", "Free delivery", "Twelve KPI answers"],
+    view = st.radio("Analysis", ["Overview", "Explore", "Cities", "Hours", "Free delivery", "Twelve KPI answers",
+                                 "Bonus Insights"],
                     horizontal=True)
     if view == "Overview":
         st.markdown(doc["Decision"])
         left, right = st.columns(2)
         left.markdown(doc["Actions and limits"])
         right.markdown(doc["Free delivery"])
+    elif view == "Bonus Insights":
+        from bonus_views import render
+        render()
     elif view == "Explore":
         explore()
     else:

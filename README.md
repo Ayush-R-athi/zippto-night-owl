@@ -74,10 +74,18 @@ The intention-to-treat comparison includes **42,000 assigned users**, including 
 
 The order gap fell from 0.07213 per user in weeks 1–4 to 0.02445 in weeks 5–8. Fading novelty is one possible explanation. Signup age differed and the randomization protocol is undocumented. These comparisons cannot establish causality.
 
+## Bonus Insights
+
+Open **Bonus Insights** in the [live dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) or read the [bonus report](docs/BONUS_ANALYSIS_REPORT.md).
+
+- [Daytime behavior](docs/BONUS_DAYTIME_COHORT.md) compares 3.44 daytime orders per night buyer with 3.97 per day-only buyer. Selection limits causal interpretation.
+- [Night forecast](docs/BONUS_FOUR_WEEK_FORECAST.md) projects 3,538 deliveries a week for four weeks from the launch cutoff, with backtests and uncertainty bands.
+- [Ask-the-Data](docs/BONUS_ASK_THE_DATA.md) answers supported questions from published aggregates and cites each source.
+
 ## Project structure
 
 <details>
-<summary>View the 21 tracked files</summary>
+<summary>View the 34 tracked files</summary>
 
 ```text
 zippto-night-owl/
@@ -88,13 +96,25 @@ zippto-night-owl/
 ├── analysis/
 │   ├── answers.sql
 │   ├── arms.csv
+│   ├── bonus_daytime_cohort.csv
+│   ├── bonus_daytime_cohort.py
+│   ├── bonus_night_forecast.csv
+│   ├── bonus_night_forecast.py
 │   ├── clean.sql
 │   ├── hours.sql
 │   ├── operations.csv
-│   └── reproduce.py
+│   ├── reproduce.py
+│   └── validate_bonus.py
 ├── app.py
+├── ask_data.py
+├── bonus_views.py
 ├── docs/
 │   ├── AI_USAGE.md
+│   ├── BONUS_ANALYSIS_REPORT.md
+│   ├── BONUS_ASK_THE_DATA.md
+│   ├── BONUS_DATA_READINESS.md
+│   ├── BONUS_DAYTIME_COHORT.md
+│   ├── BONUS_FOUR_WEEK_FORECAST.md
 │   ├── CFO_DECISION_MEMO.md
 │   ├── COMPETITION_REQUIREMENT_MATRIX.md
 │   ├── DEPLOYMENT_READINESS.md
@@ -104,6 +124,7 @@ zippto-night-owl/
 │   └── PUBLIC_ANALYSIS_REPORT.md
 ├── requirements.txt
 └── tests/
+    ├── test_ask_data.py
     ├── test_explore.py
     └── test_public.py
 ```
@@ -116,7 +137,7 @@ Use Python 3.12 and Windows PowerShell from the repository root.
 
 ### Run the aggregate dashboard
 
-The app reads the [public report](docs/PUBLIC_ANALYSIS_REPORT.md), [operating summaries](analysis/operations.csv) and [group totals](analysis/arms.csv). No download of customer data is required.
+The app reads the [public report](docs/PUBLIC_ANALYSIS_REPORT.md), [operating summaries](analysis/operations.csv) and [group totals](analysis/arms.csv). Bonus Insights adds [cohort](analysis/bonus_daytime_cohort.csv) and [forecast](analysis/bonus_night_forecast.csv) summaries. No download of customer data is required.
 
 ```powershell
 python -m venv .venv
@@ -154,7 +175,7 @@ Codex assisted with code, verification and writing. An early city mapping missed
 
 - Refund liability, displaced daytime orders and spare capacity remain uncertain. Allocated store costs do not prove savings from closure. Static break-even estimates assume unchanged costs and mix.
 - The aggregate files cannot reproduce individual-level inference without the official inputs. Analysis approval alone does not grant distribution rights.
-- The optional daytime-order cohort analysis, four-week demand forecast and ask-the-data chat are outside this release.
+- Forecast ranges rely on eight weeks of history. The chat supports a limited set of aggregate questions.
 
 ---
 
