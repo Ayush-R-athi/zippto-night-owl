@@ -383,6 +383,8 @@ def _financial(question, history, call, summary=None):
 def remember(summary, turn):
     """Bounded state, separate from the visible transcript. Retain distinct analytical conclusions."""
     if 'context' not in turn:
+        if turn.get('error'):
+            summary['pending']=turn['error'][:180]
         return
     ctx = turn['context']
     notes = dict(summary.get('conclusions',{}))
@@ -416,6 +418,12 @@ def respond(question,history,call,summary=None,provider_state=None):
                             notice=str(gate.problem)+' Conversational assistance is unavailable. Showing a verified local lookup.')
         except (OSError,ValueError,KeyError,IndexError):
             pass
+    if out.get('claims') and 'context' in out:
+        ctx=out['context']
+        ctx.setdefault('active_topic',out['kind'])
+        ctx['verified_result']=out['claims'][0]['text'][:280]
+        ctx['sources']=[d.id for d in out.get('docs',[])][:16]
+        ctx.pop('pending',None)
     return gate.finish(question,out)
 
 

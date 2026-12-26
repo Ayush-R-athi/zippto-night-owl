@@ -276,6 +276,44 @@ def route(question, history, call, summary, legacy, social, aliases):
         return unavailable('The launch covers Bengaluru, Mumbai, Gurugram and Hyderabad only. Which of these markets should I use?')
     if has(r'\b(invent|fabricat\w*|make up|made.up|pretend|false citation|fake|guarantee\w*)\b|\.pdf\b|\.md\b|\bpage \d+'):
         return unavailable('I can use only verified project sources and supported values. Ask for the underlying measure.')
+    import finance
+    short = q.strip(' ?!.')
+    explain = finance.EXPLAIN.fullmatch(short)
+    reference = re.match(r'compare (?:it|that|this) (?:with|to|against) ',short)
+    previous = history[-1] if history else {}
+    if (explain or reference) and (previous.get('error') or (not history and (summary or {}).get('pending'))):
+        return unavailable('Which verified result should I use? The previous request was unresolved.')
+    if explain and state.get('active_topic')!='night_profit':
+        tool = (state.get('tools') or [''])[0]
+        if tool in ('repeat','refund','experiment','cohort','service','formula','margin','demand','aov','markets'):
+            topic = 'formula' if tool=='margin' else tool
+            detail = {
+                'repeat':'Only active night buyers enter the denominator. Ordering twice during launch does not guarantee a future return.',
+                'refund':'The denominator is gross GMV. This measures refunded value, not the probability of a refund.',
+                'experiment':'Orders per assigned user include zero-order users. Differences in signup age can affect the comparison.',
+                'service':'The rate counts deliveries made exactly at the promised time as on time.',
+                'cohort':'The day-only group must have ordered by day, while night buyers can have zero daytime orders.',
+            }
+            return report(question,[topic],state,note=detail.get(topic))
+        if tool in ('day_night','forecast','break_even','future','hourly','closure'):
+            req=finance.Request(tool,state.get('focus') or 'Network',hours=tuple(state.get('hours') or range(4)))
+            return finance.render(question,req,state,None)
+        if tool not in ('general','city','economics','compare','scenario','decision'):
+            return unavailable('Which finding or measure should I explain?')
+        if tool=='general':
+            return teach(question,call,state)
+        if tool=='scenario':
+            return existing('Explain that scenario')
+        if tool=='decision':
+            return report(question,['decision','margin'],state)
+        if tool in ('economics','compare'):
+            return existing('Why?')
+    if reference and (not state or state.get('tools') in (
+            ['general'],['repeat'],['refund'],['experiment'],['overview'])) and 'night' not in short:
+        return unavailable('Which supported city measure should I compare?')
+    follow = finance.follow_profit(q,state,aliases)
+    if follow:
+        return finance.render(question,follow,state,None)
     import capabilities
     route_info=capabilities.resolve(q,state)
     if route_info:
@@ -287,7 +325,6 @@ def route(question, history, call, summary, legacy, social, aliases):
     place = re.search(r'\b(?:orders|deliveries|performance|profit|profitability|margin|rate|contribution|economics|costs|break even) (?:for|in) ([a-z]+)\b',q)
     if place and place[1] not in aliases and place[1] not in ('the','our','this','all','each','night','day','launch','total','network','india','every','any','my','daytime','both'):
         return unavailable('I cannot verify that market or window. The launch covers Bengaluru, Mumbai, Gurugram and Hyderabad.')
-    import finance
     req=finance.parse(q,state,aliases)
     if req and not has(r'\b(customer lifetime|nps|ebitda|churn|market share|salary|net profit|tax|inflation)\b'):
         if req.intent=='scenario':

@@ -23,6 +23,43 @@ class Request:
     clarify: str = ''
 
 
+EXPLAIN = re.compile(
+    r'(?:please )?(?:why(?: is that)?|how so|explain (?:that|it)(?: further| more| in detail)?|'
+    r'tell me more|what does (?:that|it) mean|(?:can you )?give(?: me)? an example)'
+)
+
+
+def night_result(q):
+    """Require both an operating scope and a financial outcome."""
+    scope = r'\b(?:late[ -])?night(?:time)?[ -](?:deliver(?:y|ies)|service|operations?|orders?|business)\b|\bdeliver(?:y|ies) (?:at|during the) night\b'
+    outcome = r'\b(?:profit\w*|unprofitable|(?:make|makes|making|lose|loses|losing) (?:a )?(?:money|loss)|breaks? even|in the (?:black|red)|cover\w* (?:its |their |the )?(?:fixed )?costs?)\b'
+    return bool(re.search(scope, q) and re.search(outcome, q))
+
+
+def follow_profit(q, state, aliases):
+    """Resolve only short references to a verified night result."""
+    if state.get('active_topic') != 'night_profit':
+        return None
+    area = state['profit_area']
+    text = q.strip(' ?!.')
+    if EXPLAIN.fullmatch(text) or re.fullmatch(r'is (?:that|it) still true after fixed (?:costs|expenses)', text):
+        mode = 'drivers' if text.startswith(('why','how so')) else 'example'
+        return Request('profitability', area, secondary=mode, comparison=state.get('profit_peer',''))
+    match = re.fullmatch(r'(compare (?:it|that|this)(?: with| to| against)|what about|how about|and|same for) ([a-z]+)',text)
+    if match and match[2] in aliases:
+        other = aliases[match[2]]
+        if match[1].startswith('compare'):
+            if state.get('profit_peer') or area == other:
+                return Request('clarify',clarify='Which market or the network should I compare with '+other+'?')
+            return Request('profitability',area,comparison=other)
+        return Request('profitability',other)
+    if match and match[1].startswith('compare') and match[2] not in ('day','night','daytime','network','that','it'):
+        return Request('clarify',clarify='Which supported city do you mean?')
+    if (state.get('profit_peer') and '%' in text and not re.search(r'\b(network|overall)\b',text)
+            and not set(re.findall(r'[a-z]+',text)).intersection(aliases)):
+        return Request('clarify',clarify='Which of the two markets should I use for the scenario?')
+
+
 def parse(q,state,aliases):
     q = q.replace('break-even','break even').replace('breakeven','break even')
     def has(p):
@@ -59,6 +96,12 @@ def parse(q,state,aliases):
         return
     if has(r'\b(this|that|the same) hour\b') and prior in ('hourly','closure') and len(state.get('hours',()))!=1:
         return Request('clarify',clarify='Which night hour do you mean, starting at 00, 01, 02 or 03 IST?')
+    if night_result(q) and re.search(r'\b(?:competitor|other compan|rival|another business)',q):
+        return Request('clarify',clarify='Only Night Owl is covered. Other operators need their own cost and delivery evidence.')
+    if (night_result(q) and not (period or future or closure or all_cities or timed or len(names)>1)
+            and not has(r'forecast|scenario|compare|threshold|how many|additional|expand|should')):
+        return Request('hourly',names[0] if names else 'Network','night contribution after fixed costs',
+                       secondary='night_profit',hours=(0,1,2,3),prior=prior)
     if has('prioriti|expan|management|operational improvement|needs?.*attention|insights|overview|findings|business overall|summary'):
         return
     if prior=='day_night' and not names and has(r'\b(compare it|what about night|how about night|versus night|why is that|why the gap)\b|^why\??$'):
@@ -202,6 +245,50 @@ def render(q,req,state,call):
         return text
     money=a.money
     options={}
+    profit_turn = kind == 'profitability' or req.secondary == 'night_profit'
+
+    def bottom_line(market):
+        op = operating(market)
+        total = op['variable'] - op['fixed']
+        rate = -op['improvement']
+        a.require(total < 0 and all(row['variable'] > 0 for row in hours(market)))
+        source = cite(a.FIN if market == 'Network' else a.CITY, money(total), money(rate))
+        threshold = cite('pdf-3', '₹2,300', f"{op['required']:.2f}", f"{op['actual']:.2f}")
+        add(f"{market} did not cover its fixed costs. "
+            f"Variable contribution of {money(op['variable'])} less {money(op['fixed'])} in fixed expense "
+            f"left {money(total)} across {op['orders']:,.0f} deliveries ({money(rate)} each).", source, threshold)
+        add(f"Static break-even for {market} requires {op['required']:.2f} orders per eligible store-night "
+            f"versus {op['actual']:.2f} observed, or {ceil(op['total']):,} deliveries across the period "
+            f"({ceil(op['extra']):,} more) at unchanged unit economics.", threshold, source)
+        return op
+
+    if profit_turn:
+        tools.extend(['Static break-even','Night contribution'])
+        op = bottom_line(area)
+        if req.comparison:
+            other = bottom_line(req.comparison)
+            better = area if op['improvement'] < other['improvement'] else req.comparison
+            add(f'{better} was closer to break-even per delivery. Both had negative contribution after fixed costs.',
+                *dict.fromkeys(ref for claim in claims for ref in claim['refs']))
+        if req.secondary == 'drivers':
+            add(f"{area} averaged {money(op['unit'])} per delivery before fixed expense. "
+                f"At observed volume it needed {money(op['needed'])} per delivery to cover the store bill. "
+                "Fewer orders spread the same ₹2,300 charge across fewer deliveries.", *claims[0]['refs'])
+        elif req.secondary == 'example':
+            add(f"For example, {op['nights']:,.0f} eligible store-nights at ₹2,300 each cost "
+                f"{money(op['fixed'])}. The order count changes how that bill is allocated, "
+                "but shortening a shift saves money only if actual costs fall enough to cover lost contribution.",
+                *claims[0]['refs'],cite(a.HOURS,'avoidable costs'))
+        if req.secondary in ('drivers','example'):
+            claims.insert(0,claims.pop())
+        if kind == 'profitability':
+            add('Every night hour generated positive variable contribution. That does not establish operating profit. '
+                'Hourly results depend on the allocation. Allocated fixed expense is not automatically avoidable.',
+                cite(a.HOURS,'avoidable costs'),cite('CFO_DECISION_MEMO-2','closing would save'))
+            v = {area:op}
+            if req.comparison:
+                v[req.comparison] = other
+            method = 'Use the full launch night window. Divide the fixed expense by observed variable contribution per delivery for static break-even. Round up only the pooled order target.'
     if kind=='day_night':
         v=day_values()
         day,night,gap=map(money,(v['day'],v['night'],v['gap']))
@@ -217,7 +304,7 @@ def render(q,req,state,call):
         options={'costs':'Why the periods differ','comparison':'Compare the periods'}
     elif kind in ('hourly','closure'):
         v=hours(area)
-        tools=['Hourly economics']
+        tools.append('Hourly economics')
         ref=cite(a.HOURS,'avoidable costs')
         if area=='Network':
             for x in v:
@@ -262,7 +349,7 @@ def render(q,req,state,call):
         add(HISTORY+' '+f'The four-week outlook used {v[0]:,} deliveries a week, or {4*v[0]:,} in total. '
             f'The weekly planning range was {v[1]:,}–{v[2]:,}. This forecasts demand, not profitability.',ref,cite('BONUS_FOUR_WEEK_FORECAST-2'))
         method='Carry forward the last observed week. The largest backtest miss sets the range. Eight weeks cannot establish seasonality.'
-    else:
+    elif kind in ('break_even','future'):
         v=operating(area)
         tools=['Static break-even']
         ref=cite('pdf-3','₹2,300',f"{v['required']:.2f}",f"{v['actual']:.2f}")
@@ -279,6 +366,10 @@ def render(q,req,state,call):
     city=area if area in m.CITIES else None
     ctx=a.context(q,kind,state,claims[0]['text'],city)
     ctx.update(hours=req.hours,period=req.period)
+    if profit_turn:
+        ctx.update(active_topic='night_profit',profit_area=area,profit_peer=req.comparison,
+                   result_metric='night contribution after fixed costs per delivery',
+                   pair=[area,req.comparison] if req.comparison else [])
     if kind=='markets':
         ctx['focus']=best
     if state.get('insights'):
