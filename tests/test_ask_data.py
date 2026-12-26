@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 
 from streamlit.testing.v1 import AppTest
@@ -32,7 +33,8 @@ class RouterTests(unittest.TestCase):
         self.assertIn('Unknown city', answer('night orders in Chennai'))
         self.assertIn('Forecast unavailable', answer(EXAMPLES[4], Path(__file__).parent))
 
-    def test_dashboard(self):
+    @patch('assistant_ui.configured_key', return_value=None)
+    def test_dashboard(self, _offline_key):
         app = AppTest.from_file(str(Path(__file__).resolve().parents[1]/'app.py'), default_timeout=30).run()
         app.radio[0].set_value('Bonus Insights').run()
         self.assertFalse(app.exception or app.error)

@@ -27,3 +27,13 @@ Start with the [official inputs and analysis environment](../README.md) and the 
 ```
 
 The [validator](../analysis/validate_bonus.py) shares the approved cleaning layer, then rebuilds group membership and weekly demand from placement timestamps. It reconciled 144,383 daytime plus 29,343 night deliveries to 173,726, retained zero-day accounts and independently recalculated forecast errors using historical prefixes. Repeating both generators reproduced all 12 cohort and 60 forecast rows, including intervals. Eight dashboard and router tests passed, covering mandatory controls, filters, example answers and refusals. These are internal checks. See [input readiness](BONUS_DATA_READINESS.md) for limits.
+
+## Local Phase 2.5 supplement | Hybrid Ask-the-Data
+
+The existing bonus findings stand. The published app retains the original lookup. The local candidate uses Groq `openai/gpt-oss-20b` for JSON planning, qualitative explanation and a separate support check. The operator must confirm an unbilled plan. Each completed turn uses three requests subject to shared [free limits](https://console.groq.com/docs/rate-limits). Paid fallback is disabled.
+
+The local LSA embedding uses TF-IDF, topic expansion and truncated SVD. NumPy searches a small cosine index with lexical reranking and topic filters. The seven PDF pages and eight Markdown sources cover finance, the memo, the bonus reports, input readiness, requirements and AI disclosure. A source hash, page or heading and passage ID accompany each result. Only the documentation allowlist and four aggregate files are eligible.
+
+Python reads the published measures, validates city, hour and scenario scope, and supplies financial arithmetic. Claims cite document and fact IDs. The interface resolves these to real sections, values and periods. Input screening, bounded context, a fixed HTTPS endpoint, checked IDs and a second model review reduce risks. Neither model decisions nor automated support checks are infallible.
+
+Local evaluation covered seven targeted top-ranked retrieval cases, all fifteen approved controls, mock conversations, refusals, unavailable evidence, timeouts, retries and the keyless interface. No live model accuracy, privacy guarantee or production availability is implied. See the [configuration guide](BONUS_ASK_THE_DATA.md) and [technical review](PHASE2_5_ARCHITECTURE.md).

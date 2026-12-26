@@ -5,7 +5,7 @@ import altair as alt
 import pandas as pd
 import streamlit as st
 
-from ask_data import EXAMPLES, answer
+from assistant_ui import render_chat as chat
 
 DATA = Path(__file__).parent / 'analysis'
 
@@ -81,24 +81,6 @@ def demand():
     st.markdown("#### Weekly point forecasts · all markets")
     st.dataframe(df.pivot(index='week_start', columns='area', values='forecast').dropna().astype(int),
                  width='stretch')
-
-
-def chat():
-    st.markdown("### Ask-the-Data")
-    st.caption("Choose an example or type a supported question below. Each question stands alone. "
-               "Use only public topics and omit personal information. No external AI service.")
-    choice = st.selectbox('Example question', EXAMPLES)
-    example = st.button("Ask example")
-    typed = st.chat_input("Ask about deliveries, margin, repeat buyers or the forecast", max_chars=220)
-    history = st.session_state.setdefault('bonus_answers', [])
-    if example or typed:
-        question = choice if example else typed
-        reply = answer(question)
-        history.append((question if 'Source ·' in reply else 'Unsupported question', reply))
-        del history[:-5]
-    for question, reply in history:
-        st.chat_message('user').text(question)
-        st.chat_message('assistant').markdown(reply)
 
 
 def render():

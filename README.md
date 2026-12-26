@@ -82,10 +82,14 @@ Open **Bonus Insights** in the [live dashboard](https://zippto-night-owl-ayush-r
 - [Night forecast](docs/BONUS_FOUR_WEEK_FORECAST.md) projects 3,538 deliveries a week for four weeks from the launch cutoff, with backtests and uncertainty bands.
 - [Ask-the-Data](docs/BONUS_ASK_THE_DATA.md) answers supported questions from published aggregates and cites each source.
 
+### Local hybrid assistant candidate
+
+The [AI assistant design](docs/PHASE2_5_ARCHITECTURE.md) combines local semantic retrieval over the report and documentation, controlled Python calculations and Groq GPT-OSS 20B for planning, explanation and verification. The candidate displays sourced figures, assumptions and recent conversational context. Tests use mocked responses. The existing public dashboard still uses the deterministic lookup. See [setup, privacy and limits](docs/BONUS_ASK_THE_DATA.md) before enabling the free-plan integration.
+
 ## Project structure
 
 <details>
-<summary>View the 34 tracked files</summary>
+<summary>View the 34 published baseline files</summary>
 
 ```text
 zippto-night-owl/
@@ -134,6 +138,8 @@ zippto-night-owl/
 ## Reproduction instructions
 
 Use Python 3.12 and Windows PowerShell from the repository root.
+
+Local additions include assistant_ui.py, hybrid.py, metrics.py, retrieval.py, evidence_manifest.json, tests/test_hybrid.py and the architecture document.
 
 ### Run the aggregate dashboard
 
