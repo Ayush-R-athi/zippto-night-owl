@@ -1,6 +1,6 @@
 # Ask-the-Data | Local configuration and evaluation
 
-Open **Bonus Insights > Ask-the-Data** in the [AI demo](https://zippto-night-owl-preview.streamlit.app/) for assisted explanations. Without a configured provider, the dashboard offers local calculations, dataset guidance and the original lookup. Use Clear chat to reset the conversation.
+Open **Bonus Insights > Ask-the-Data** in the [AI-enabled dashboard](https://zippto-night-owl-preview.streamlit.app/) for assisted explanations. Without a configured provider, the dashboard offers local calculations, dataset guidance and the original lookup. Use Clear chat to reset the conversation.
 
 ## Setup
 
@@ -17,7 +17,7 @@ python -m venv .venv
 
 The retrieval command verifies the reviewed input hashes and builds the in-memory index. Streamlit builds its own copy on demand. Restart the server after a reviewed evidence change. Inspect source differences and update only the corresponding SHA-256 entries in evidence_manifest.json after approval. Text files use LF normalization. No vector archive is loaded.
 
-Before enabling AI, first check [Groq limits](https://console.groq.com/docs/rate-limits), account billing and [data controls](https://console.groq.com/docs/your-data). Use a dedicated free organization with paid usage disabled. Only after confirming this, add the following two fields privately in the ignored local file `.streamlit/secrets.toml` or the preview app’s [Streamlit Secrets settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management).
+Before enabling AI, first check [Groq limits](https://console.groq.com/docs/rate-limits), account billing and [data controls](https://console.groq.com/docs/your-data). Use a dedicated free organization with paid usage disabled. Only after confirming this, add the following two fields privately in the ignored local file `.streamlit/secrets.toml` or the app’s [Streamlit Secrets settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management).
 
 ```toml
 LLM_API_KEY = "<replace privately>"
@@ -38,7 +38,7 @@ Some paraphrases and mixed intents may be misunderstood. The evidence covers a f
 
 ## Original offline lookup
 
-The original lookup handles standalone questions in the [dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) when AI is unavailable. The conversational tools also support follow-ups.
+The original lookup handles standalone questions in the [dashboard](https://zippto-night-owl-preview.streamlit.app/) when AI is unavailable. The conversational tools also support follow-ups.
 
 | Try asking | Aggregate source and definition |
 |---|---|

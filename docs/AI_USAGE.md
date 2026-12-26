@@ -22,7 +22,7 @@ I reviewed the cost treatment and kept alternative refund assumptions separate. 
 
 ## 6. Ask-the-Data disclosure
 
-The [AI demo](https://zippto-night-owl-preview.streamlit.app/) can send screened questions, selected context and public evidence to Groq. Local retrieval finds relevant report passages. Python calculates the figures, checks the market comparisons and produces the source references. The model interprets questions and can write an explanation. For comparisons, decisions and scenarios, it selects among explanations derived from the calculations. The interface identifies these selections. When an optional explanation fails verification, the user can still see the checked financial results.
+The [AI-enabled dashboard](https://zippto-night-owl-preview.streamlit.app/) can send screened questions, selected context and public evidence to Groq. Local retrieval finds relevant report passages. Python calculates the figures, checks the market comparisons and produces the source references. The model interprets questions and can write an explanation. For comparisons, decisions and scenarios, it selects among explanations derived from the calculations. The interface identifies these selections. When an optional explanation fails verification, the user can still see the checked financial results.
 
 The local version has been tested with live questions and follow-ups. Testing caught a reversed comparison that the model reviewer had accepted. The software now checks the ranking independently and limits how it can be expressed. Chat memory is temporary and resets on refresh. Avoid entering personal information. Interpretations can still be wrong. Check the cited evidence before making decisions.
 

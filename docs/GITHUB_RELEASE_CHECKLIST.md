@@ -11,7 +11,7 @@
 
 ## Hosting and verification
 
-- [x] Deployed the [dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) on Streamlit Community Cloud.
+- [x] Deployed the [dashboard](https://zippto-night-owl-preview.streamlit.app/) on Streamlit Community Cloud.
 - [x] Verified anonymous access, live filters and both expense allocations. See [deployment evidence](DEPLOYMENT_READINESS.md).
 - [x] Ran the five public tests and checked the pinned dashboard installation for dependency conflicts.
 - [x] Verified the public report download against the repository copy.

@@ -100,6 +100,9 @@ def main():
     doc = sections()
     st.title("Zippto · Night Owl")
     st.caption("28 September–22 November 2026 · IST · INR · Aggregate snapshot")
+    from assistant_ui import configured_key
+    if not configured_key():
+        st.link_button("Open the AI-enabled dashboard", "https://zippto-night-owl-preview.streamlit.app/", type="primary")
     view = st.radio("Analysis", ["Overview", "Explore", "Cities", "Hours", "Free delivery", "Twelve KPI answers",
                                  "Bonus Insights"],
                     horizontal=True)

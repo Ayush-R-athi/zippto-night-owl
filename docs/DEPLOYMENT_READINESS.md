@@ -1,6 +1,6 @@
 # Dashboard deployment
 
-[Open the live dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) · [Public GitHub repository](https://github.com/Ayush-R-athi/zippto-night-owl)
+[Open the live dashboard](https://zippto-night-owl-preview.streamlit.app/) · [Public GitHub repository](https://github.com/Ayush-R-athi/zippto-night-owl)
 
 Streamlit Community Cloud serves `app.py` from the independent public repository’s `main` branch. The app reads the [analysis report](PUBLIC_ANALYSIS_REPORT.md) and four aggregate CSVs. It requires no source dataset or user credentials.
 

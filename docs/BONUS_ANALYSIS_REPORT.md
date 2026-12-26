@@ -14,7 +14,7 @@ The network’s last week predicted subsequent weeks better in rolling backtests
 
 ## Exploring the evidence
 
-Use [Bonus Insights](https://zippto-night-owl-ayush-r-athi.streamlit.app/) to compare cohorts, inspect the shaded forecast and [ask supported questions](BONUS_ASK_THE_DATA.md). The deterministic router cites aggregate sources, rejects unsupported requests and cannot establish causality.
+Use [Bonus Insights](https://zippto-night-owl-preview.streamlit.app/) to compare cohorts, inspect the shaded forecast and [ask supported questions](BONUS_ASK_THE_DATA.md). The deterministic router cites aggregate sources, rejects unsupported requests and cannot establish causality.
 
 ## Reproduction and checks
 

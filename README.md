@@ -2,9 +2,9 @@
 
 ### Should late-night grocery delivery expand?
 
-[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://zippto-night-owl-ayush-r-athi.streamlit.app/)
+[![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://zippto-night-owl-preview.streamlit.app/)
 
-**[Live dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) · [AI demo](https://zippto-night-owl-preview.streamlit.app/) · [PDF report](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/docs/NIGHT_OWL_REPORT.pdf) · [SQL queries](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/analysis/answers.sql) · [Competition requirement matrix](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/docs/COMPETITION_REQUIREMENT_MATRIX.md)**
+**[AI-enabled dashboard](https://zippto-night-owl-preview.streamlit.app/) · [PDF report](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/docs/NIGHT_OWL_REPORT.pdf) · [SQL queries](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/analysis/answers.sql) · [Competition requirement matrix](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/docs/COMPETITION_REQUIREMENT_MATRIX.md)**
 
 Does delivery from midnight to 4 AM generate profitable growth? Across four cities, each night delivery lost **₹21.52** after store expenses.
 
@@ -46,7 +46,7 @@ Ingest data → Clean city labels → Normalize to IST → Resolve duplicates an
 
 ## Dashboard features
 
-Open the [dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) without signing in. Start in **Explore** and filter by city, hour band and launch week. Break the result down by any of those dimensions. Switch between equal hourly costs and each hour’s share of store-night orders.
+Open the [dashboard](https://zippto-night-owl-preview.streamlit.app/) without signing in. Start in **Explore** and filter by city, hour band and launch week. Break the result down by any of those dimensions. Switch between equal hourly costs and each hour’s share of store-night orders.
 
 **Cities** and **Hours** compare the full period. **Free delivery** filters the weekly chart and table by experiment group while preserving the full study summary. **Twelve KPI answers** explains the cleaning method.
 
@@ -76,7 +76,7 @@ The order gap fell from 0.07213 per user in weeks 1–4 to 0.02445 in weeks 5–
 
 ## Bonus Insights
 
-Open **Bonus Insights** in the [live dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) or read the [bonus report](docs/BONUS_ANALYSIS_REPORT.md).
+Open **Bonus Insights** in the [live dashboard](https://zippto-night-owl-preview.streamlit.app/) or read the [bonus report](docs/BONUS_ANALYSIS_REPORT.md).
 
 - [Daytime behavior](docs/BONUS_DAYTIME_COHORT.md) compares 3.44 daytime orders per night buyer with 3.97 per day-only buyer. Selection limits causal interpretation.
 - [Night forecast](docs/BONUS_FOUR_WEEK_FORECAST.md) projects 3,538 deliveries a week for four weeks from the launch cutoff, with backtests and uncertainty bands.
@@ -84,9 +84,9 @@ Open **Bonus Insights** in the [live dashboard](https://zippto-night-owl-ayush-r
 
 ### Try a conversation
 
-Open the [AI demo](https://zippto-night-owl-preview.streamlit.app/) and choose **Bonus Insights > Ask-the-Data**. Ask "When is night delivery actually profitable?" followed by "Why?" and "Compare it with Bengaluru." Check the cited figures and the assumptions behind the break-even estimate.
+Open the [AI-enabled dashboard](https://zippto-night-owl-preview.streamlit.app/) and choose **Bonus Insights > Ask-the-Data**. Ask "When is night delivery actually profitable?" followed by "Why?" and "Compare it with Bengaluru." Check the cited figures and the assumptions behind the break-even estimate.
 
-Python calculates financial results from published aggregates. The AI demo can send screened questions, context and public evidence to Groq. Use public information only. The main dashboard supports local calculations and dataset guidance without an API key. See [setup, privacy and limits](docs/BONUS_ASK_THE_DATA.md).
+Python calculates financial results from published aggregates. The AI-enabled dashboard can send screened questions, context and public evidence to Groq. Use public information only. Without Groq, the dashboard supports local calculations and dataset guidance without an API key. See [setup, privacy and limits](docs/BONUS_ASK_THE_DATA.md).
 
 ## Project structure
 
@@ -187,4 +187,4 @@ Codex assisted with code, verification and writing. An early city mapping missed
 
 ---
 
-**[Dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) · [Report](docs/NIGHT_OWL_REPORT.pdf) · [SQL](analysis/answers.sql) · [Documentation](docs/COMPETITION_REQUIREMENT_MATRIX.md)**
+**[Dashboard](https://zippto-night-owl-preview.streamlit.app/) · [Report](docs/NIGHT_OWL_REPORT.pdf) · [SQL](analysis/answers.sql) · [Documentation](docs/COMPETITION_REQUIREMENT_MATRIX.md)**
