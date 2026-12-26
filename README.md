@@ -4,7 +4,7 @@
 
 [![Streamlit App](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://zippto-night-owl-ayush-r-athi.streamlit.app/)
 
-**[Live dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) · [PDF report](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/docs/NIGHT_OWL_REPORT.pdf) · [SQL queries](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/analysis/answers.sql) · [Competition requirement matrix](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/docs/COMPETITION_REQUIREMENT_MATRIX.md)**
+**[Live dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) · [AI demo](https://zippto-night-owl-preview.streamlit.app/) · [PDF report](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/docs/NIGHT_OWL_REPORT.pdf) · [SQL queries](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/analysis/answers.sql) · [Competition requirement matrix](https://github.com/Ayush-R-athi/zippto-night-owl/blob/main/docs/COMPETITION_REQUIREMENT_MATRIX.md)**
 
 Does delivery from midnight to 4 AM generate profitable growth? Across four cities, each night delivery lost **₹21.52** after store expenses.
 
@@ -82,9 +82,11 @@ Open **Bonus Insights** in the [live dashboard](https://zippto-night-owl-ayush-r
 - [Night forecast](docs/BONUS_FOUR_WEEK_FORECAST.md) projects 3,538 deliveries a week for four weeks from the launch cutoff, with backtests and uncertainty bands.
 - [Ask-the-Data](docs/BONUS_ASK_THE_DATA.md) answers supported questions from published aggregates and cites each source.
 
-### Local hybrid assistant candidate
+### Try a conversation
 
-The [AI assistant design](docs/PHASE2_5_ARCHITECTURE.md) combines local semantic retrieval over the report and documentation, controlled Python calculations and Groq GPT-OSS 20B for planning, explanation and verification. The candidate displays sourced figures, assumptions and recent conversational context. Tests use mocked responses. The existing public dashboard still uses the deterministic lookup. See [setup, privacy and limits](docs/BONUS_ASK_THE_DATA.md) before enabling the free-plan integration.
+Open the [AI demo](https://zippto-night-owl-preview.streamlit.app/) and choose **Bonus Insights > Ask-the-Data**. Ask "When is night delivery actually profitable?" followed by "Why?" and "Compare it with Bengaluru." Check the cited figures and the assumptions behind the break-even estimate.
+
+Python calculates financial results from published aggregates. The AI demo can send screened questions, context and public evidence to Groq. Use public information only. The main dashboard supports local calculations and dataset guidance without an API key. See [setup, privacy and limits](docs/BONUS_ASK_THE_DATA.md).
 
 ## Project structure
 
@@ -139,7 +141,7 @@ zippto-night-owl/
 
 Use Python 3.12 and Windows PowerShell from the repository root.
 
-Local additions include assistant_ui.py, hybrid.py, metrics.py, retrieval.py, evidence_manifest.json, tests/test_hybrid.py and the architecture document.
+For the conversational analyst, see [routing](analyst.py), [financial calculations](finance.py), [session context](conversation.py) and [evidence checks](retrieval.py).
 
 ### Run the aggregate dashboard
 

@@ -28,9 +28,11 @@ Start with the [official inputs and analysis environment](../README.md) and the 
 
 The [validator](../analysis/validate_bonus.py) shares the approved cleaning layer, then rebuilds group membership and weekly demand from placement timestamps. It reconciled 144,383 daytime plus 29,343 night deliveries to 173,726, retained zero-day accounts and independently recalculated forecast errors using historical prefixes. Repeating both generators reproduced all 12 cohort and 60 forecast rows, including intervals. Eight dashboard and router tests passed, covering mandatory controls, filters, example answers and refusals. These are internal checks. See [input readiness](BONUS_DATA_READINESS.md) for limits.
 
-## Local Phase 2.5 supplement | Hybrid Ask-the-Data
+## Historical Phase 2.5 design | Hybrid Ask-the-Data
 
-The existing bonus findings stand. The published app retains the original lookup. The local candidate uses Groq `openai/gpt-oss-20b` for JSON planning, qualitative explanation and a separate support check. The operator must confirm an unbilled plan. Each completed turn uses three requests subject to shared [free limits](https://console.groq.com/docs/rate-limits). Paid fallback is disabled.
+The following describes the original prototype. See the [current guide](BONUS_ASK_THE_DATA.md) for conversational tools and provider fallback.
+
+The existing bonus findings stand. The original prototype used Groq `openai/gpt-oss-20b` for JSON planning, qualitative explanation and a separate support check. The operator must confirm an unbilled plan. Each completed prototype turn used three requests subject to shared [free limits](https://console.groq.com/docs/rate-limits). Paid fallback is disabled.
 
 The local LSA embedding uses TF-IDF, topic expansion and truncated SVD. NumPy searches a small cosine index with lexical reranking and topic filters. The seven PDF pages and eight Markdown sources cover finance, the memo, the bonus reports, input readiness, requirements and AI disclosure. A source hash, page or heading and passage ID accompany each result. Only the documentation allowlist and four aggregate files are eligible.
 

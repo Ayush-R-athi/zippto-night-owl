@@ -1,6 +1,6 @@
 # Ask-the-Data | Local configuration and evaluation
 
-**Local candidate only.** The public site still uses the Phase 2.4 deterministic lookup. The new interface lives under Bonus Insights → Ask-the-Data. With no verified key, it displays a warning and offers only the original lookup. No model runs in that mode.
+Open **Bonus Insights > Ask-the-Data** in the [AI demo](https://zippto-night-owl-preview.streamlit.app/) for assisted explanations. Without a configured provider, the dashboard offers local calculations, dataset guidance and the original lookup. Use Clear chat to reset the conversation.
 
 ## Setup
 
@@ -17,7 +17,7 @@ python -m venv .venv
 
 The retrieval command verifies the reviewed input hashes and builds the in-memory index. Streamlit builds its own copy on demand. Restart the server after a reviewed evidence change. Inspect source differences and update only the corresponding SHA-256 entries in evidence_manifest.json after approval. Text files use LF normalization. No vector archive is loaded.
 
-For a future authorized preview, first check [Groq limits](https://console.groq.com/docs/rate-limits), account billing and [data controls](https://console.groq.com/docs/your-data). Use a dedicated free organization with paid usage disabled. Only after confirming this, add the following two fields privately in the ignored local file `.streamlit/secrets.toml` or the preview app’s [Streamlit Secrets settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management).
+Before enabling AI, first check [Groq limits](https://console.groq.com/docs/rate-limits), account billing and [data controls](https://console.groq.com/docs/your-data). Use a dedicated free organization with paid usage disabled. Only after confirming this, add the following two fields privately in the ignored local file `.streamlit/secrets.toml` or the preview app’s [Streamlit Secrets settings](https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app/secrets-management).
 
 ```toml
 LLM_API_KEY = "<replace privately>"
@@ -30,15 +30,15 @@ Never enter keys in chat, code, Git, screenshots or logs. Remove the confirmatio
 
 Ask which market has the weakest night margin per order, follow with “Why?” and “Compare it with Bengaluru.” Verify Hyderabad at −₹52.14 versus Bengaluru at −₹1.77. Ask for the consequence of 15% higher night volume. A fixed-mix, fixed-store-cost scenario still loses ₹417,120.44. Check the evidence panel, periods and source passages. Test refusal of private data requests. Clear history after the check.
 
-Only a configured session calls Groq. Screened input, up to three successful prior turns and relevant public evidence may leave the app. Do not send sensitive information. Five turns remain in session memory. A manual retry repeats a request. No prompt is intentionally logged by this code. Provider processing and retention terms apply. Use [architecture notes](PHASE2_5_ARCHITECTURE.md) before any deployment.
+Only a configured session can call Groq. Screened input, selected context and relevant public evidence may leave the app. Keep personal and sensitive information out of chat. The app keeps up to twelve recent exchanges and a bounded summary in session memory. Provider processing and retention terms apply.
 
 ## Known constraints
 
-The English index is small. Some paraphrases, mixed intents and follow-ups may be refused or misinterpreted. Scope is fixed to the published windows, single placement hours and supported markets. The model may request multiple tools, with up to four operation types and forty evidence rows. Static order scenarios require an explicit signed change between −50% and +100%. Ranking questions can be limited by response size. Three API calls may exhaust shared quota quickly. Missing inputs, rejected plans, unverifiable claims, network timeouts and rate limits are surfaced without raw API errors. Model-based review is fallible.
+Some paraphrases and mixed intents may be misunderstood. The evidence covers a fixed historical period. Static scenarios hold other assumptions constant. Provider limits and network failures can interrupt explanations. Check cited sources before using a result. See the [analyst design](PHASE2_8_CHATBOT_ARCHITECTURE.md).
 
 ## Original offline lookup
 
-Open **Bonus Insights → Ask-the-Data** in the [dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/). Choose **Ask example** or enter a supported question. Each question stands alone. Successful replies include a metric, source and period. The five most recent exchanges are held in session state. Avoid entering personal information.
+The original lookup handles standalone questions in the [dashboard](https://zippto-night-owl-ayush-r-athi.streamlit.app/) when AI is unavailable. The conversational tools also support follow-ups.
 
 | Try asking | Aggregate source and definition |
 |---|---|
